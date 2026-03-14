@@ -27,6 +27,12 @@ export const docsNavigation: NavSection[] = [
       { title: "Changelog", href: "/changelog" },
     ],
   },
+  {
+    title: "Tools",
+    items: [
+      { title: "Protocol Builder", href: "/protocol-builder" },
+    ],
+  },
 ];
 
 export const allDocsPages = docsNavigation.flatMap((section) =>

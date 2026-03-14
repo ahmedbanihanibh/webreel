@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GeistPixelSquare } from "geist/font/pixel";
+import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { DocsMobileNav } from "@/components/docs-mobile-nav";
-import { DocsSidebar } from "@/components/docs-sidebar";
-import { CopyPageButton } from "@/components/copy-page-button";
+import { DocsShell } from "@/components/docs-shell";
 import { PAGE_TITLES } from "@/lib/page-titles";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const DESCRIPTION =
   "Record scripted browser demos as MP4 videos with sound effects, cursor animation, and keystroke overlays.";
@@ -120,22 +121,10 @@ function Header() {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+    <html lang="en" suppressHydrationWarning className={inter.variable}>
+      <body className="bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100 font-sans">
         <ThemeProvider>
-          <Header />
-          <DocsMobileNav />
-          <div className="max-w-5xl mx-auto px-6 py-8 lg:py-12 flex gap-16">
-            <aside className="w-48 shrink-0 hidden lg:block sticky top-28 h-[calc(100vh-7rem)] overflow-y-auto">
-              <DocsSidebar />
-            </aside>
-            <div className="flex-1 min-w-0 max-w-2xl pb-20">
-              <div className="flex justify-end mb-4">
-                <CopyPageButton />
-              </div>
-              <article>{children}</article>
-            </div>
-          </div>
+          <DocsShell header={<Header />}>{children}</DocsShell>
         </ThemeProvider>
       </body>
     </html>
